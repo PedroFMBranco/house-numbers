@@ -50,21 +50,23 @@ You need Python 3 and QGIS with the [OpenAddresses Downloader](https://github.co
 
 ## How the captions were checked
 
-Each caption was tested on the downloaded addresses before it was written. "Straight" means the two ends are at least 80% as far apart as the street is long.
+Each caption was tested on the downloaded addresses, then compared with a description of the city's rule. "Straight" means the two ends are at least 80% as far apart as the street is long. Where a rule holds for most streets but not all, the caption says so.
 
-| City | Result |
-|---|---|
-| Porto | One number is 1.01 m (median of 162 straight streets), and 112 of them are within 20% of 1 m. In Lisbon the median is 3.1 m. |
-| Salt Lake City | The number and the distance from Temple Square correlate at 0.999. |
-| Paris | 401 of 428 streets leading away from the Seine count up from it. |
-| San Francisco | 127 of 146 longer streets count up from Market Street. |
-| Lisbon | 321 of 379 streets leading away from the Tagus count up from it. |
-| New Orleans | 79 of 95 streets leading away from Canal Street, and 78 of 86 leading away from the river, count up from it. |
-| Barcelona | 201 of 260 streets running inland count up from the sea. |
-| Berlin | 113 of 155 streets end beside their own start, with neighbours numbered in order. |
-| Buenos Aires | 100 numbers take up 100 m (median of 93 streets). |
-
-Venice, Tokyo, Prague and Amsterdam were checked by reading how their addresses are written and where the numbers start.
+| City | In the addresses | The rule, described elsewhere |
+|---|---|---|
+| Amsterdam | No. 1 on Singel, Herengracht, Keizersgracht and Prinsengracht is at the northern end. | The canals [count from the Brouwersgracht](https://en.wikipedia.org/wiki/Brouwersgracht). |
+| Barcelona | 201 of 260 streets running inland count up from the sea. | In much of the Eixample, [low numbers are on the sea side](https://www.elnacional.cat/ca/estil-vida/aquest-detall-carrers-barcelona-permet-saber-cap-on-es-mar-sense-utilitzar-google-maps_1733741_102.html). |
+| Berlin | 113 of 155 streets end beside their own start, with neighbours numbered in order. | The older ["horseshoe" numbering](https://www.tagesspiegel.de/berlin/wie-das-chaos-bei-den-berliner-hausnummern-entstand-3713269.html). |
+| Buenos Aires | 100 numbers take up 100 m (median of 93 streets). | Numbers go up [by 100 with each block](https://revistasuma.fespm.es/sites/revistasuma.fespm.es/IMG/pdf/50/093-096.pdf). |
+| Lisbon | 321 of 379 streets leading away from the Tagus count up from it. | Lisbon counts ["from the river"](https://en.wikipedia.org/wiki/House_numbering#Portugal). |
+| New Orleans | 79 of 95 streets leading away from Canal Street, and 78 of 86 leading away from the river, count up from it. | The 1890s system is [based on Canal Street and the river](https://prcno.org/house-got-number/). |
+| Paris | 401 of 428 streets leading away from the Seine count up from it. | Streets perpendicular to the Seine [start at the Seine](https://www.paris.fr/pages/les-voies-de-paris-denominations-et-numeros-d-immeubles-7550). |
+| Porto | One number is 1.01 m (median of 162 straight streets), and 112 of them are within 20% of 1 m. In Lisbon the median is 3.1 m. | Streets are [measured "metro a metro"](https://www.mobtporto.pt/storage/app/media/Documentos%20Gerais/CRMP_vers%C3%A3o_atualizada_20220802.pdf) (city code, article B-2/11). |
+| Prague | Addresses are written with two numbers, such as 1360/9. The first doesn't follow the street. | The [red plate number](https://livingprague.com/prague-districts/red-and-blue-plates/) is unique within its district. |
+| Salt Lake City | The number and the distance from Temple Square correlate at 0.999. | The grid starts at [Main Street and South Temple](https://prod.saltlakecounty.gov/addressing/standards--ordinances/), the corner of Temple Square. |
+| San Francisco | 127 of 146 longer streets count up from Market Street. | Market Street is [the starting point](https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_building/0-0-0-94449) for streets that begin there. |
+| Tokyo | Addresses have a neighbourhood and a block number, and no street. | Japan numbers [blocks, then buildings](https://en.wikipedia.org/wiki/Japanese_addressing_system). |
+| Venice | The street field holds the district, and each district has its own run of numbers. | Each district is [numbered from one end to the other](https://historywalksvenice.com/article/modern-venice/venetian-house-numbers/). |
 
 ## What the data is, and isn't
 
