@@ -102,3 +102,7 @@ The code is [MIT](LICENSE). The address data in `docs/data/` keeps its own licen
 ## Earlier work
 
 House numbers have been mapped in colour before, for example [in Amsterdam](https://github.com/huytrinh03/Amsterdam-house-number).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
