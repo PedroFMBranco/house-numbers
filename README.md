@@ -76,6 +76,10 @@ Each caption was tested on the downloaded addresses, then compared with a descri
 - A few numbers are typing errors or placeholders in the source, such as 256715 in Porto or 9998 in Barcelona. The script drops numbers that sit far above the rest.
 - The boxes cover city centres (4 to 5.2 km wide), not whole cities.
 
+## Visits
+
+The live page counts visits with Cloudflare Web Analytics, which uses no cookies.
+
 ## Licences
 
 The code is [MIT](LICENSE). The address data in `docs/data/` keeps its own licences. It was changed as described above.
