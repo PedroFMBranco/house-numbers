@@ -2,17 +2,17 @@
 
 Every dot is an address. Five cities light up from their lowest house number to their highest, and you can see how each one counts.
 
-**[Open the map](https://pedrofmbranco.github.io/house-numbers/)**
+**[Open the map](https://house-numbers.coldlabs.app/)**
 
-[![Venice with every address coloured by its house number](docs/preview.png)](https://pedrofmbranco.github.io/house-numbers/)
+[![Venice with every address coloured by its house number](docs/preview.png)](https://house-numbers.coldlabs.app/)
 
 | City | What you see |
 |---|---|
-| [Venice](https://pedrofmbranco.github.io/house-numbers/?city=venice) | Houses are numbered by district, not by street. Castello runs past 7,000. |
-| [Amsterdam](https://pedrofmbranco.github.io/house-numbers/?city=amsterdam) | The ring canals all start at their northern end. |
-| [San Francisco](https://pedrofmbranco.github.io/house-numbers/?city=san-francisco) | Most streets count up from Market Street. |
-| [Paris](https://pedrofmbranco.github.io/house-numbers/?city=paris) | Streets leading away from the Seine start counting at the river. |
-| [Buenos Aires](https://pedrofmbranco.github.io/house-numbers/?city=buenos-aires) | Every block is worth 100. |
+| [Venice](https://house-numbers.coldlabs.app/?city=venice) | Houses are numbered by district, not by street. Castello runs past 7,000. |
+| [Amsterdam](https://house-numbers.coldlabs.app/?city=amsterdam) | The ring canals all start at their northern end. |
+| [San Francisco](https://house-numbers.coldlabs.app/?city=san-francisco) | Most streets count up from Market Street. |
+| [Paris](https://house-numbers.coldlabs.app/?city=paris) | Streets leading away from the Seine start counting at the river. |
+| [Buenos Aires](https://house-numbers.coldlabs.app/?city=buenos-aires) | Every block is worth 100. |
 
 Zoom in and point at a dot (or tap it) to read its number. Colour shows where the number ranks within its city, so you can't compare colours between cities.
 
