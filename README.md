@@ -1,6 +1,6 @@
 # Count from 1
 
-Every dot is an address. Five cities light up from their lowest house number to their highest, and you can see how each one counts.
+Every dot is an address. Thirteen cities light up from their lowest house number to their highest, and you can see how each one counts.
 
 **[Open the map](https://house-numbers.coldlabs.app/)**
 
@@ -8,11 +8,19 @@ Every dot is an address. Five cities light up from their lowest house number to 
 
 | City | What you see |
 |---|---|
-| [Venice](https://house-numbers.coldlabs.app/?city=venice) | Houses are numbered by district, not by street. Castello runs past 7,000. |
 | [Amsterdam](https://house-numbers.coldlabs.app/?city=amsterdam) | The ring canals all start at their northern end. |
-| [San Francisco](https://house-numbers.coldlabs.app/?city=san-francisco) | Most streets count up from Market Street. |
-| [Paris](https://house-numbers.coldlabs.app/?city=paris) | Streets leading away from the Seine start counting at the river. |
+| [Barcelona](https://house-numbers.coldlabs.app/?city=barcelona) | Most streets that run inland count up from the sea. |
+| [Berlin](https://house-numbers.coldlabs.app/?city=berlin) | Many streets count up one side and come back down the other. |
 | [Buenos Aires](https://house-numbers.coldlabs.app/?city=buenos-aires) | Every block is worth 100. |
+| [Lisbon](https://house-numbers.coldlabs.app/?city=lisbon) | Most streets leading away from the Tagus count up from it. |
+| [New Orleans](https://house-numbers.coldlabs.app/?city=new-orleans) | Most streets count up from Canal Street or from the Mississippi. |
+| [Paris](https://house-numbers.coldlabs.app/?city=paris) | Streets leading away from the Seine start counting at the river. |
+| [Porto](https://house-numbers.coldlabs.app/?city=porto) | House numbers are metres: on most straight streets, No. 200 is about 200 m along. |
+| [Prague](https://house-numbers.coldlabs.app/?city=prague) | Houses have two numbers. This is the first one, which belongs to the district, not the street. |
+| [Salt Lake City](https://house-numbers.coldlabs.app/?city=salt-lake-city) | The whole grid counts outward from Temple Square. |
+| [San Francisco](https://house-numbers.coldlabs.app/?city=san-francisco) | Most streets count up from Market Street, so the numbers spread out in a wave. |
+| [Tokyo](https://house-numbers.coldlabs.app/?city=tokyo) | Blocks have numbers, streets do not. This is the block number, which starts again in each neighbourhood. |
+| [Venice](https://house-numbers.coldlabs.app/?city=venice) | Houses are numbered by district, not by street. Castello runs past 7,000. |
 
 Zoom in and point at a dot (or tap it) to read its number. Colour shows where the number ranks within its city, so you can't compare colours between cities.
 
@@ -23,41 +31,67 @@ You need Python 3 and QGIS with the [OpenAddresses Downloader](https://github.co
 1. Get the box to download, 4 km wide, around a point:
 
    ```bash
-   python3 scripts/pack.py extent -9.140 38.716
+   python3 scripts/pack.py extent 10.746 59.913
    ```
 
 2. Run the plugin on that extent and save the addresses as a GeoPackage. Save the source licences too, and read them before you publish anything.
-3. Pack the addresses. The arguments are the id, the same centre, the width in km, and the file:
+3. Pack the addresses into `docs/data/`. The arguments are the id, the same centre, the width in km, and the file:
 
    ```bash
-   python3 scripts/pack.py pack lisbon -9.140 38.716 4 addresses.gpkg
+   python3 scripts/pack.py pack oslo 10.746 59.913 4 addresses.gpkg
    ```
 
-4. Add the id to `CITIES` in `scripts/build.py`, and its name, caption and credit to `N` in `src/page.html`.
-5. Build `docs/index.html`, which is a single file that works on its own:
+4. Add the id, name, caption and credit to `N` in `docs/index.html`.
+5. Look at it:
 
    ```bash
-   python3 scripts/build.py
+   python3 -m http.server -d docs
    ```
+
+## How the captions were checked
+
+Each caption was tested on the downloaded addresses before it was written. "Straight" means the two ends are at least 80% as far apart as the street is long.
+
+| City | Result |
+|---|---|
+| Porto | One number is 1.01 m (median of 162 straight streets), and 112 of them are within 20% of 1 m. In Lisbon the median is 3.1 m. |
+| Salt Lake City | The number and the distance from Temple Square correlate at 0.999. |
+| Paris | 401 of 428 streets leading away from the Seine count up from it. |
+| San Francisco | 127 of 146 longer streets count up from Market Street. |
+| Lisbon | 321 of 379 streets leading away from the Tagus count up from it. |
+| New Orleans | 79 of 95 streets leading away from Canal Street, and 78 of 86 leading away from the river, count up from it. |
+| Barcelona | 201 of 260 streets running inland count up from the sea. |
+| Berlin | 113 of 155 streets end beside their own start, with neighbours numbered in order. |
+| Buenos Aires | 100 numbers take up 100 m (median of 93 streets). |
+
+Venice, Tokyo, Prague and Amsterdam were checked by reading how their addresses are written and where the numbers start.
 
 ## What the data is, and isn't
 
 - Downloaded from [OpenAddresses](https://openaddresses.io/) in December 2026. It's a snapshot and doesn't update.
 - One dot per location, not per address. Flats that share a point count once, with the lowest number at that point.
 - Only the leading digits of a number are used, so 12, 12A and 12-14 are all 12. Addresses without a number aren't drawn.
-- The boxes cover city centres (4 km wide, Venice 5.2 km), not whole cities.
+- A few numbers are typing errors or placeholders in the source, such as 256715 in Porto or 9998 in Barcelona. The script drops numbers that sit far above the rest.
+- The boxes cover city centres (4 to 5.2 km wide), not whole cities.
 
 ## Licences
 
-The code is [MIT](LICENSE). The address data in `data/` and `docs/index.html` keeps its own licences. It was changed as described above.
+The code is [MIT](LICENSE). The address data in `docs/data/` keeps its own licences. It was changed as described above.
 
 | City | Source | Licence |
 |---|---|---|
-| Venice | Istat and Agenzia delle Entrate | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Amsterdam | BAG, the Netherlands | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| San Francisco | City and County of San Francisco | [PDDL](https://opendatacommons.org/licenses/pddl/1-0/) |
-| Paris | Base Adresse Nationale | [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/) |
+| Barcelona | scne.es | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Berlin | Berlin open data | [DL-DE Zero 2.0](https://www.govdata.de/dl-de/zero-2-0) |
 | Buenos Aires | Buenos Aires Ciudad | [CC BY 2.5 AR](https://creativecommons.org/licenses/by/2.5/ar/) |
+| Lisbon, Porto | Instituto Nacional de Estatística, I.P. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| New Orleans | City of New Orleans | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Paris | Base Adresse Nationale | [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/) |
+| Prague | ČÚZK | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Salt Lake City | Utah UGRC | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| San Francisco | City and County of San Francisco | [PDDL](https://opendatacommons.org/licenses/pddl/1-0/) |
+| Tokyo | Digital Agency, Address Base Registry; Ministry of Land, Infrastructure, Transport and Tourism | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Venice | Istat and Agenzia delle Entrate | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 ## Earlier work
 
